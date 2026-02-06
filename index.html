@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Surprise 💖</title>
+
+  <!-- 🌸 Attractive Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+
+      /* Romantic background */
+      background: radial-gradient(circle at top, #ffb6d9, #ff4d94, #d1005a);
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Floating background hearts */
+    .floating-heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 10px 25px rgba(0,0,0,0.25));
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(120vh) scale(0.9); }
+      to   { transform: translateY(-20vh) scale(1.4); }
+    }
+
+    /* Main card */
+    .card {
+      width: min(560px, 92vw);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.22);
+
+      position: relative;
+      z-index: 5;
+      animation: popIn 0.7s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Profile circle */
+    .profile {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+
+      border: 4px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 16px 45px rgba(0,0,0,0.25);
+
+      background: rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    /* ✨ Beautiful heading font */
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: 56px;
+      color: white;
+      margin-bottom: 8px;
+      font-weight: 400;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 18px;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.18);
+      font-weight: 500;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 18px;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    }
+
+    /* Buttons */
+    .btn-area {
+      position: relative;
+      height: 130px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+      user-select: none;
+      position: absolute;
+      top: 45px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      touch-action: manipulation;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .btn:active { transform: scale(0.95); }
+
+    #yesBtn {
+      left: 18%;
+      background: linear-gradient(135deg, #ff2d55, #ff5fa5, #ff9ad5);
+      color: white;
+    }
+
+    #noBtn {
+      left: 58%;
+      background: linear-gradient(135deg, #222, #444);
+      color: white;
+    }
+
+    /* Screen switching */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Congrats styling */
+    .congrats-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 58px;
+      font-weight: 400;
+      color: white;
+      margin-bottom: 10px;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .congrats-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 12px;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.18);
+      font-weight: 600;
+    }
+
+    .big-name {
+      font-size: 30px;
+      font-weight: 900;
+      margin: 10px 0 14px;
+      color: white;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.22);
+      letter-spacing: 0.4px;
+    }
+
+    .final-line {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      top: -30px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      opacity: 0.95;
+      z-index: 50;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(120vh) rotate(900deg); opacity: 0; }
+    }
+
+    /* Hearts burst */
+    .burst {
+      position: absolute;
+      z-index: 60;
+      pointer-events: none;
+      font-size: 28px;
+      animation: rise 2.6s ease-out forwards;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 420px) {
+      #yesBtn { left: 10%; }
+      #noBtn { left: 55%; }
+      h1 { font-size: 46px; }
+      .congrats-title { font-size: 48px; }
+      .big-name { font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <script>
+    // Background floating hearts
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("div");
+      h.className = "floating-heart";
+      h.innerText = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (6 + Math.random() * 6) + "s";
+      h.style.animationDelay = (Math.random() * 5) + "s";
+      h.style.fontSize = (14 + Math.random() * 30) + "px";
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <div class="card">
+
+    <!-- SCREEN 1 -->
+    <div class="screen active" id="screen1">
+
+      <div class="profile">💜</div>
+
+      <h1>Hey My Love 💜</h1>
+
+      <div class="text">
+        Every smile of yours feels like home. Every <br>
+        moment with you feels like magic. And <br>
+        today... I just have one important question.
+      </div>
+
+      <div class="question">
+        Will you be my Valentine? ❤️
+      </div>
+
+      <div class="btn-area" id="btnArea">
+        <button class="btn" id="yesBtn">Yes ❤️</button>
+        <button class="btn" id="noBtn">No 💔</button>
+      </div>
+
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div class="screen" id="screen2">
+
+      <div class="congrats-title">
+        Congratulations 🎉
+      </div>
+
+      <div class="congrats-text">
+        You are officially, proudly, and forever
+      </div>
+
+      <div class="congrats-text" style="font-weight:900;">
+        💖 The Valentine of 💖
+      </div>
+
+      <div class="big-name" id="bigName">
+        Daljit Singh ❤️
+      </div>
+
+      <div class="congrats-text">
+        I choose you today. I'll choose you tomorrow. <br>
+        And I'll keep choosing you — always.
+      </div>
+
+      <div class="final-line">
+        Happy Valentine's Day 💞
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    /* CHANGE NAME HERE */
+    const myName = "Daljit Singh";
+    document.getElementById("bigName").innerText = myName + " ❤️";
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const btnArea = document.getElementById("btnArea");
+
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+
+    function moveNoButton() {
+      const rect = btnArea.getBoundingClientRect();
+      const maxX = rect.width - noBtn.offsetWidth;
+      const maxY = rect.height - noBtn.offsetHeight;
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Desktop hover
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // BEST universal for mobile + laptop
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Extra mobile support
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function confettiBurst() {
+      for (let i = 0; i < 60; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        c.style.animationDuration = (2.2 + Math.random() * 1.6) + "s";
+        c.style.width = (6 + Math.random() * 10) + "px";
+        c.style.height = (10 + Math.random() * 18) + "px";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4200);
+      }
+    }
+
+    function heartBurst() {
+      const emojis = ["💖","💘","💕","💗","😍","🌹","💞","❤️"];
+      const rect = yesBtn.getBoundingClientRect();
+
+      for (let i = 0; i < 26; i++) {
+        const b = document.createElement("div");
+        b.className = "burst";
+        b.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        b.style.left = (rect.left + rect.width/2 + (Math.random()*200 - 100)) + "px";
+        b.style.top = (rect.top + rect.height/2 + (Math.random()*30 - 15)) + "px";
+        b.style.fontSize = (18 + Math.random() * 20) + "px";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 3000);
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      confettiBurst();
+      heartBurst();
+
+      screen1.classList.remove("active");
+      screen2.classList.add("active");
+    });
+  </script>
+
+</body>
+</html>
